@@ -49,7 +49,8 @@ def convert_html_legend_1(graph_json,  style_json):
 
 	elements_color = find_color(root, len(node_shape), len(edge_shape))
 	node_color = elements_color[:len(node_shape)]
-	edge_color = elements_color[len(edge_shape)-1:]
+	# The edge colors follow all the colors from the node legend.
+	edge_color = elements_color[len(node_shape):]
 	node_shape = convert_unicode_node_shape(node_shape)
 	edge_shape = convert_unicode_edge_shape(edge_shape)
 
